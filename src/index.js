@@ -1,8 +1,9 @@
 const express = require("express");
 const app = express();
 const port = 8080;
+require("dotenv").config();
 app.get("/", (req, res) => {
-  res.send("Hello Maria Maria Maria");
+  res.send(`Hello world, ${process.env.CUSTOM_VAR}!!!`);
 });
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
